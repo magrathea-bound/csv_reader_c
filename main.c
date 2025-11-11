@@ -55,13 +55,25 @@ void df_data_alloc(struct DataFrame *df) {
     }
 }
 
+void df_deinit(struct DataFrame *df){
+    for(int i = 0;i < df->cols; i++) {
+        for(int j = 0; j < df->rows; j++) {
+            printf("Freeing: %s\n", df->data[i][j]);
+            free(df->data[i][j]);
+        }
+    }
+    for(int i=0; i < df->cols; i++) {
+        free(df->data[i]);
+    }
+    free(df->data);
+} 
+
 void df_load_data(struct DataFrame *df, FILE *file) {
     char line[128];
     int i = 0;
     fgets(line, sizeof(line), file);
     while (fgets(line, sizeof(line), file)) {
         int j = 0;
-        printf("%s\n", line);
         char *field = strtok(line, ",");
         while (field != NULL) {
             printf("Field: %s\n", field);
@@ -101,6 +113,7 @@ int main(int argc, char *argv[])
         printf("Testing: %s %s %s\n", df.data[i][0], df.data[i][1], df.data[i][2]);
     }
 
+    df_deinit(&df);
     fclose(file);
     return 0;
 }
