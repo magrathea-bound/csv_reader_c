@@ -58,7 +58,6 @@ void df_data_alloc(struct DataFrame *df) {
 void df_deinit(struct DataFrame *df){
     for(int i = 0;i < df->cols; i++) {
         for(int j = 0; j < df->rows; j++) {
-            printf("Freeing: %s\n", df->data[i][j]);
             free(df->data[i][j]);
         }
     }
@@ -76,13 +75,11 @@ void df_load_data(struct DataFrame *df, FILE *file) {
         int j = 0;
         char *field = strtok(line, ",");
         while (field != NULL) {
-            printf("Field: %s\n", field);
             strcpy(df->data[j][i], field);
             field = strtok(NULL, ",");
             j++;
         }
         i++;
-        printf("\n");
     }
 }
 
@@ -107,11 +104,9 @@ int main(int argc, char *argv[])
     //printf("%s\n", argv[1]);
     FILE *file = fopen("data/sample.csv", "r");
     if (!file) return 1;
+    printf();
 
     struct DataFrame df = df_init(file);
-    for(int i = 0; i < 3; i++) {
-        printf("Testing: %s %s %s\n", df.data[i][0], df.data[i][1], df.data[i][2]);
-    }
 
     df_deinit(&df);
     fclose(file);
